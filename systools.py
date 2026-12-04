@@ -1,4 +1,4 @@
-import argparse, disk
+import argparse, disk, logs
 
 parser = argparse.ArgumentParser(
     prog="system tools", 
@@ -35,8 +35,33 @@ diskparser.add_argument(
     default=80
 )
 
+
+logParser = subParser.add_parser(
+    "logs",
+    help="view failed log attempts"
+)
+
+
+logParser.add_argument(
+    "-f", "--file",
+    help="provide the path for the logs to view attempts default path:/var/log/auth.log",
+    default="/var/log/auth.log",
+    type=str
+)
+
+
+logParser.add_argument(
+    "-t", "--top",
+    help="view top failed auth attempts default: top 3",
+    default=3,
+    type=int
+)
+
+
 args = parser.parse_args()
 
 
 if args.command == "disk":
     disk.Handle_disk_command(args)
+elif args.command == "logs":
+    logs.Handle_logs_command(args)
