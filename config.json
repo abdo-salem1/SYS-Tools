@@ -1,6 +1,6 @@
 {
     "disk":{
-        "path": "/",
+        "path": ["/"],
         "threshold": 80
     },
     "log":{
