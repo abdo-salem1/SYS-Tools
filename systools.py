@@ -1,4 +1,7 @@
-import argparse, disk, logs, backup, report
+import argparse, disk, logs, backup, report, json
+
+with open("config.json", 'r') as f:
+    config = json.load(f)
 
 parser = argparse.ArgumentParser(
     prog="system tools", 
@@ -15,6 +18,8 @@ subParser = parser.add_subparsers(
 )
 
 
+
+
 diskparser = subParser.add_parser(
     "disk", help="view disk usage and free space"
 )
@@ -22,19 +27,21 @@ diskparser = subParser.add_parser(
 
 diskparser.add_argument(
     "path", 
-    help="provide one or more path(s) for the disk(s) you want to view",
+    help=f"provide one or more path(s) for the disk(s) you want to view default is {config["disk"]["path"]}",
     nargs='+',
-    default='/',
+    default=config["disk"]["path"],
     type=str
 )
 
 
 diskparser.add_argument(
     "-t", "--threshold",
-    help="default = 80",
+    help=f"default = {config["disk"]["threshold"]}",
     type=float,
-    default=80
+    default=config["disk"]["threshold"]
 )
+
+
 
 
 logParser = subParser.add_parser(
@@ -45,8 +52,8 @@ logParser = subParser.add_parser(
 
 logParser.add_argument(
     "-f", "--file",
-    help="provide the path for the logs to view attempts default path:/var/log/auth.log",
-    default="/var/log/auth.log",
+    help=f"provide the path for the logs to view attempts default path:{config["log"]["file"]}",
+    default=config["log"]["file"],
     type=str,
     required=True
 )
@@ -54,10 +61,12 @@ logParser.add_argument(
 
 logParser.add_argument(
     "-t", "--top",
-    help="view top failed auth attempts default: top 3",
-    default=3,
+    help=f"view top failed auth attempts default: {config["log"]["top"]}",
+    default=config["log"]["top"],
     type=int
 )
+
+
 
 
 backupParser = subParser.add_parser(
@@ -74,17 +83,19 @@ backupParser.add_argument(
 
 backupParser.add_argument(
     "-d", "--dest",
-    help="the destination in where you want to store the backup default is /var/backups",
-    default="/var/backups",
+    help=f"the destination in where you want to store the backup default is {config["backup"]["dest"]}",
+    default=config["backup"]["dest"],
     type=str
 )
 
 backupParser.add_argument(
     "-k", "--keep",
-    help="specify how many old backups you want to keep to delete the older ones default is 3",
-    default= 3,
+    help=f"specify how many old backups you want to keep to delete the older ones default is {config["backup"]["keep"]}",
+    default=config["backup"]["keep"],
     type=int
 )
+
+
 
 reportParser = subParser.add_parser(
     "report",
@@ -100,26 +111,26 @@ reportParser.add_argument(
 
 reportParser.add_argument(
     "path", 
-    help="provide one or more path(s) for the disk(s) you want to make a report on",
+    help=f"provide one or more path(s) for the disk(s) you want to make a report on",
     nargs='+',
-    default='/',
+    default=config["disk"]["path"],
     type=str
 )
 
 reportParser.add_argument(
     "-f", "--file",
-    help="provide the path for the logs you want to make a report on default path:/var/log/auth.log",
-    default="/var/log/auth.log",
+    help=f"provide the path for the logs you want to make a report on default path:{config["log"]["file"]}",
+    default=config["log"]["file"],
     type=str,
 )
 
 args = parser.parse_args()
 
 if args.command == "disk":
-    disk.Handle_disk_command(args, __name__)
+    disk.Handle_disk_command(args, __name__, config["disk"])
 elif args.command == "logs":
-    logs.Handle_logs_command(args, __name__)
+    logs.Handle_logs_command(args, __name__, config["logs"])
 elif args.command == "backup":
     backup.Handle_backup_command(args, __name__)
 elif args.command == "report":
-    report.Handle_report_command(args, __name__)
+    report.Handle_report_command(args, __name__, config)

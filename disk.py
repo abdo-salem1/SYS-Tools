@@ -21,12 +21,13 @@ def view_disks(result, args):
             print("========================================================")
 
 
-def create_report(result, args):
+def create_report(result, diskconfig):
     reportlist = []
-    configured_threshold = 80 # placeholder
+    threshold = diskconfig["threshold"]
+
     for disk in result:
 
-        Warning = usage_is_above_threshold(disk["usage"], configured_threshold)
+        Warning = usage_is_above_threshold(disk["usage"], threshold)
         diskreport = {
             "path": disk["path"],
             "used_percent": disk["usage"],
@@ -36,7 +37,7 @@ def create_report(result, args):
     return reportlist
 
 
-def Handle_disk_command(args, caller):
+def Handle_disk_command(args, caller, diskconfig):
     result = []
     for path in args.path:
 
@@ -60,6 +61,6 @@ def Handle_disk_command(args, caller):
     if caller == "__main__":
         view_disks(result, args)
     elif caller == "report":
-        return create_report(result, args)
+        return create_report(result, diskconfig)
     return
 

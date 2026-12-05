@@ -41,9 +41,9 @@ def view_logs(failedLogs, args):
     print(message)
 
 
-def create_report(failedLogs, args):
+def create_report(failedLogs, logconfig):
     reportList =[]
-    top = 3 # place holder
+    top = logconfig["top"]
 
     total = calculate_total_attempts(failedLogs)
     topAttackers = get_top_attackers(failedLogs, top)
@@ -55,7 +55,7 @@ def create_report(failedLogs, args):
     return logReport
 
 
-def Handle_logs_command(args, caller):
+def Handle_logs_command(args, caller, logconfig):
 
     failedLogs = []
 
@@ -80,8 +80,8 @@ def Handle_logs_command(args, caller):
                 if not exist:
                     failedLogs.append(failedLog)
     if caller == "__main__":
-        view_logs(failedLogs=failedLogs, args=args)
+        view_logs(failedLogs, args)
     elif caller == "report":
-        return create_report(failedLogs, args)
+        return create_report(failedLogs, logconfig)
     return
 

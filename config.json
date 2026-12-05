@@ -1,0 +1,14 @@
+{
+    "disk":{
+        "path": "/",
+        "threshold": 80
+    },
+    "log":{
+        "file": "/var/log/auth.log",
+        "top": 3
+    }, 
+    "backup":{
+        "dest": "/var/backups",
+        "keep": 3
+    }
+}
