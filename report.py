@@ -2,16 +2,19 @@ import disk, logs, json
 from datetime import datetime
 
 def Handle_report_command(args, caller, config):
+    if args.out[-5:] != ".json":
+        print("couldn't create the report make sure the report name ends with '.json'")
+        return
+    
     diskReport = disk.Handle_disk_command(args, __name__, config["disk"])
     logReport = logs.Handle_logs_command(args, __name__, config["log"])
 
-    disks = diskReport
-    log = logReport
     report = {}
     report["date"] = str(datetime.now())
-    report["disks"] = disks
-    report["logs"] = log
+    report["disks"] = diskReport
+    report["logs"] = logReport
     report = json.dumps(report)
+
     if caller == "__main__":
         try:
             with open(f"{args.out}", 'w') as file:
