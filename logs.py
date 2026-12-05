@@ -8,7 +8,9 @@ def calculate_total_attempts(failedLogs):
         total += log["attempts"]
     return total
 
+
 def get_top_attackers(failedLogs, top):
+    
     # sort the list based on number of failed attempts for each ip
     sortedLogs = sorted(failedLogs, key=lambda dict: dict["attempts"], reverse=True)
     topAttackers = []
@@ -24,6 +26,7 @@ def get_top_attackers(failedLogs, top):
             }
         )
     return topAttackers
+
 
 def view_logs(failedLogs, args):
 
@@ -42,7 +45,6 @@ def view_logs(failedLogs, args):
 
 
 def create_report(failedLogs, logconfig):
-    reportList =[]
     top = logconfig["top"]
 
     total = calculate_total_attempts(failedLogs)
