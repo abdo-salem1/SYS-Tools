@@ -128,7 +128,7 @@ args = parser.parse_args()
 if args.command == "disk":
     disk.Handle_disk_command(args, __name__, config["disk"])
 elif args.command == "logs":
-    logs.Handle_logs_command(args, __name__, config["logs"])
+    logs.Handle_logs_command(args, __name__, config["log"])
 elif args.command == "backup":
     backup.Handle_backup_command(args, __name__)
 elif args.command == "report":

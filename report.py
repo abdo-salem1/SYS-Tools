@@ -13,7 +13,6 @@ def Handle_report_command(args, caller, config):
     report["date"] = str(datetime.now())
     report["disks"] = diskReport
     report["logs"] = logReport
-    report = json.dumps(report)
 
     if caller == "__main__":
         try:

@@ -30,7 +30,7 @@ def find_old_backups(args, filename):
 
 def delete_old_backups(args, filename):
     backups = find_old_backups(args, filename)
-    sorted_backups = sorted(backups, key=lambda dict : dict["date"], reverse=True)
+    sorted_backups = sorted(backups, key=lambda dict : dict["date"])
     num = 0
     keep = int(args.keep) * -1
 
@@ -51,7 +51,7 @@ def delete_old_backups(args, filename):
 
 
 
-def Handle_backup_command(args):
+def Handle_backup_command(args, caller):
 
     date = subprocess.run("date", shell=True, capture_output=True, text=True).stdout
     date = date.split()

@@ -10,7 +10,7 @@ def calculate_total_attempts(failedLogs):
 
 
 def get_top_attackers(failedLogs, top):
-    
+
     # sort the list based on number of failed attempts for each ip
     sortedLogs = sorted(failedLogs, key=lambda dict: dict["attempts"], reverse=True)
     topAttackers = []
@@ -63,7 +63,7 @@ def Handle_logs_command(args, caller, logconfig):
 
     with open(f"{args.file}", 'r') as logFile:
         for line in logFile:
-            if "failed" in line.lower():
+            if "failed password" in line.lower():
 
                 # create a dict to store this ip
                 failedLog = {
