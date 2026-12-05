@@ -28,7 +28,7 @@ diskparser = subParser.add_parser(
 diskparser.add_argument(
     "path", 
     help=f"provide one or more path(s) for the disk(s) you want to view default is {config["disk"]["path"]}",
-    nargs='+',
+    nargs='?',
     default=config["disk"]["path"],
     type=str
 )
@@ -55,7 +55,6 @@ logParser.add_argument(
     help=f"provide the path for the logs to view attempts default path:{config["log"]["file"]}",
     default=config["log"]["file"],
     type=str,
-    required=True
 )
 
 
