@@ -1,4 +1,4 @@
-import argparse, disk, logs
+import argparse, disk, logs, backup
 
 parser = argparse.ArgumentParser(
     prog="system tools", 
@@ -46,7 +46,8 @@ logParser.add_argument(
     "-f", "--file",
     help="provide the path for the logs to view attempts default path:/var/log/auth.log",
     default="/var/log/auth.log",
-    type=str
+    type=str,
+    required=True
 )
 
 
@@ -58,6 +59,31 @@ logParser.add_argument(
 )
 
 
+backupParser = subParser.add_parser(
+    "backup",
+    description="Create backup for your folder if you have more than 3 backups it will automatically delete the oldest one (can be configured)",
+)
+
+backupParser.add_argument(
+    "-s", "--src",
+    help="the directory you want to create a backup of",
+    required=True,
+    type=str
+)
+
+backupParser.add_argument(
+    "-d", "--dest",
+    help="the destination in where you want to store the backup default is /var/backups",
+    default="/var/backups",
+    type=str
+)
+
+backupParser.add_argument(
+    "-k", "--keep",
+    help="specify how many old backups you want to keep to delete the older ones default is 3",
+    default= 3,
+    type=int
+)
 args = parser.parse_args()
 
 
@@ -65,3 +91,5 @@ if args.command == "disk":
     disk.Handle_disk_command(args)
 elif args.command == "logs":
     logs.Handle_logs_command(args)
+elif args.command == "backup":
+    backup.Handle_backup_command(args)
