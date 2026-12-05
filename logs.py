@@ -8,26 +8,54 @@ def calculate_total_attempts(failedLogs):
         total += log["attempts"]
     return total
 
-
-def view_logs(failedLogs, args):
+def get_top_attackers(failedLogs, top):
     # sort the list based on number of failed attempts for each ip
     sortedLogs = sorted(failedLogs, key=lambda dict: dict["attempts"], reverse=True)
+    topAttackers = []
+    if len(sortedLogs) < top:
+        top = len(sortedLogs)
+        print(f"top value was changed to {len(sortedLogs)} there were not that many attackers")
+
+    for i in range(top):
+        topAttackers.append(
+            {
+                "ip": sortedLogs[i]["ip"],
+                "attempts": sortedLogs[i]["attempts"]
+            }
+        )
+    return topAttackers
+
+def view_logs(failedLogs, args):
 
     total = calculate_total_attempts(failedLogs)
     message = (
         f"Total Failed attempts : {total}\n"
-        f"Unique IPs            : {len(failedLogs) - 1}\n"
+        f"Unique IPs            : {len(failedLogs)}\n"
         f"Top {args.top} attackers:\n"
     )
 
-    for i in range(args.top):
-        message += f"{i + 1}. {sortedLogs[i]["ip"]} -> {sortedLogs[i]["attempts"]} attempts\n"
+    topAttackers = get_top_attackers(failedLogs, args.top)
+    for i, attacker in enumerate(topAttackers):
+        message += f"{i + 1}. {attacker["ip"]} -> {attacker["attempts"]} attempts\n"
 
     print(message)
 
 
+def create_report(failedLogs, args):
+    reportList =[]
+    top = 3 # place holder
 
-def Handle_logs_command(args):
+    total = calculate_total_attempts(failedLogs)
+    topAttackers = get_top_attackers(failedLogs, top)
+    logReport ={
+        "failed_attempts": total,
+        "unique_ips": len(failedLogs),
+        "top": topAttackers
+    }
+    return logReport
+
+
+def Handle_logs_command(args, caller):
 
     failedLogs = []
 
@@ -51,6 +79,9 @@ def Handle_logs_command(args):
                         
                 if not exist:
                     failedLogs.append(failedLog)
-
-    view_logs(failedLogs=failedLogs, args=args)
+    if caller == "__main__":
+        view_logs(failedLogs=failedLogs, args=args)
+    elif caller == "report":
+        return create_report(failedLogs, args)
+    return
 

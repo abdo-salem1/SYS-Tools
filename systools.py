@@ -1,4 +1,4 @@
-import argparse, disk, logs, backup
+import argparse, disk, logs, backup, report
 
 parser = argparse.ArgumentParser(
     prog="system tools", 
@@ -24,7 +24,8 @@ diskparser.add_argument(
     "path", 
     help="provide one or more path(s) for the disk(s) you want to view",
     nargs='+',
-    type=str,
+    default='/',
+    type=str
 )
 
 
@@ -61,7 +62,7 @@ logParser.add_argument(
 
 backupParser = subParser.add_parser(
     "backup",
-    description="Create backup for your folder if you have more than 3 backups it will automatically delete the oldest one (can be configured)",
+    help="Create backup for your folder and automatically saves the latest 3 backups",
 )
 
 backupParser.add_argument(
@@ -84,12 +85,41 @@ backupParser.add_argument(
     default= 3,
     type=int
 )
+
+reportParser = subParser.add_parser(
+    "report",
+    help="Create a report about disk & logs and save it in JSON file"
+)
+
+reportParser.add_argument(
+    "-o", "--out",
+    help="report file name",
+    required=True,
+    type=str
+)
+
+reportParser.add_argument(
+    "path", 
+    help="provide one or more path(s) for the disk(s) you want to make a report on",
+    nargs='+',
+    default='/',
+    type=str
+)
+
+reportParser.add_argument(
+    "-f", "--file",
+    help="provide the path for the logs you want to make a report on default path:/var/log/auth.log",
+    default="/var/log/auth.log",
+    type=str,
+)
+
 args = parser.parse_args()
 
-
 if args.command == "disk":
-    disk.Handle_disk_command(args)
+    disk.Handle_disk_command(args, __name__)
 elif args.command == "logs":
-    logs.Handle_logs_command(args)
+    logs.Handle_logs_command(args, __name__)
 elif args.command == "backup":
-    backup.Handle_backup_command(args)
+    backup.Handle_backup_command(args, __name__)
+elif args.command == "report":
+    report.Handle_report_command(args, __name__)
