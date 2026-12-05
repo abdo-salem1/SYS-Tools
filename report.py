@@ -2,7 +2,7 @@ import disk, logs, json
 from datetime import datetime
 
 def Handle_report_command(args, caller, config):
-    if args.out[-5:] != ".json":
+    if not args.out.endswith(".json"):
         print("couldn't create the report make sure the report name ends with '.json'")
         return
     

@@ -17,7 +17,7 @@ def find_old_backups(args, filename):
             name = match.group(0)
             date = match.group(2)
 
-            date = datetime.strptime(date, "%a-%b-%d-%H:%M:%S-EET-%Y")
+            date = datetime.strptime(date, "%Y-%m-%d_%H-%M-%S")
 
             backup_dict = {
                 "name": name,
@@ -28,6 +28,7 @@ def find_old_backups(args, filename):
 
     return backup_list
 
+
 def delete_old_backups(args, filename):
     backups = find_old_backups(args, filename)
     sorted_backups = sorted(backups, key=lambda dict : dict["date"])
@@ -35,8 +36,10 @@ def delete_old_backups(args, filename):
     keep = int(args.keep) * -1
 
     for backup in sorted_backups[:keep]:
+
         deleteCmd = f"sudo rm -rf {args.dest}{backup["name"]}"
         output = subprocess.run(deleteCmd, shell=True, capture_output=True)
+        
         if output.returncode == 0:
             sorted_backups.remove(backup)
             num += 1
@@ -50,16 +53,14 @@ def delete_old_backups(args, filename):
 
 
 
-
 def Handle_backup_command(args, caller):
 
-    date = subprocess.run("date", shell=True, capture_output=True, text=True).stdout
-    date = date.split()
-    date = '-'.join(date)
+    date = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
     filename = args.src.split("/")[-1]
     if args.dest[-1] != '/':
         args.dest += '/'
+
     backupname = f"{args.dest}{filename}_backup_{date}.tar.gz"
 
     try:
@@ -70,7 +71,8 @@ def Handle_backup_command(args, caller):
     except ValueError as e:
         print(e)
         print(f"An error has occured please make sure to provide valid paths")
-
+        return
+    
     else:
         print(f"backup of {filename} was created successfully located in {args.dest}")
 

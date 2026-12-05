@@ -28,7 +28,7 @@ diskparser = subParser.add_parser(
 diskparser.add_argument(
     "path", 
     help=f"provide one or more path(s) for the disk(s) you want to view default is {config["disk"]["path"]}",
-    nargs='?',
+    nargs='*',
     default=config["disk"]["path"],
     type=str
 )
@@ -111,7 +111,7 @@ reportParser.add_argument(
 reportParser.add_argument(
     "path", 
     help=f"provide one or more path(s) for the disk(s) you want to make a report on",
-    nargs='+',
+    nargs='?',
     default=config["disk"]["path"],
     type=str
 )

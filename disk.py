@@ -1,4 +1,4 @@
-import subprocess 
+import subprocess, shutil 
 
 def usage_is_above_threshold(usage, threshold):
     if int(usage.strip("%")) > threshold:
